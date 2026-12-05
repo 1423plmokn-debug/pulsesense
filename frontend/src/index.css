@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    background-color: #f7f9fc;
+    color: #0f172a;
+  }
+
+  html[dir="rtl"] {
+    font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+  }
+}
+
+/* Soft pastel ambient canvas matching Reference Image 2 */
+.pulsesense-ambient-bg {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(214, 241, 248, 0.85) 0%, transparent 42%),
+    radial-gradient(circle at 92% 10%, rgba(221, 243, 248, 0.82) 0%, transparent 40%),
+    radial-gradient(circle at 12% 92%, rgba(235, 248, 224, 0.72) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(255, 232, 223, 0.78) 0%, transparent 42%),
+    #f7f9fc;
+}
+
+/* 2.5D Bento Card surface */
+.bento-card {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 30px -10px rgba(15, 23, 42, 0.06),
+    0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+/* Floating frosted glass card over the 3D Heart */
+.heart-glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 18px;
+  box-shadow:
+    0 14px 32px -8px rgba(15, 23, 42, 0.11),
+    0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+/* Diagonal hatched progress track matching Reference Image 2 */
+.hatched-track {
+  background-color: #f3f5f8;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(203, 213, 225, 0.35),
+    rgba(203, 213, 225, 0.35) 3px,
+    transparent 3px,
+    transparent 8px
+  );
+}
+
+/* Coral gradient pill & fill */
+.coral-gradient {
+  background: linear-gradient(135deg, #ff7a59 0%, #f25036 100%);
+}
+
+/* Subtle physiological lub-dub heartbeat animation synced via CSS custom property --beat-duration */
+@keyframes heartbeat-lubdub {
+  0% {
+    transform: scale(1) translateZ(0);
+  }
+  12% {
+    transform: scale(1.045) translateZ(0);
+  }
+  22% {
+    transform: scale(1.01) translateZ(0);
+  }
+  34% {
+    transform: scale(1.032) translateZ(0);
+  }
+  52% {
+    transform: scale(1) translateZ(0);
+  }
+  100% {
+    transform: scale(1) translateZ(0);
+  }
+}
+
+.heart-pulse-active {
+  animation: heartbeat-lubdub var(--beat-duration, 0.85s) cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  will-change: transform;
+}
+
+.heart-pulse-paused {
+  animation: none;
+  transform: scale(1) translateZ(0);
+  transition: transform 300ms ease-out;
+}
